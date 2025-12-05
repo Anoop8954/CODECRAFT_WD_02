@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Stopwatch Web Application with lap time tracking">
+    <title>Stopwatch | Time Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Background Effects -->
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+
+        <!-- Main Stopwatch Card -->
+        <main class="stopwatch-card">
+            <header class="card-header">
+                <h1>Stopwatch</h1>
+                <p class="subtitle">Precision Time Tracking</p>
+            </header>
+
+            <!-- Time Display -->
+            <div class="time-display">
+                <div class="time-ring">
+                    <svg class="progress-ring" viewBox="0 0 200 200">
+                        <circle class="progress-ring-bg" cx="100" cy="100" r="90" />
+                        <circle class="progress-ring-circle" cx="100" cy="100" r="90" id="progressCircle" />
+                    </svg>
+                    <div class="time-inner">
+                        <span class="time-digits" id="display">00:00:00</span>
+                        <span class="time-ms" id="displayMs">.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button class="btn btn-secondary" id="resetBtn" disabled>
+                    <span class="btn-icon">↺</span>
+                    <span class="btn-text">Reset</span>
+                </button>
+                <button class="btn btn-primary" id="startBtn">
+                    <span class="btn-icon" id="startIcon">▶</span>
+                    <span class="btn-text" id="startText">Start</span>
+                </button>
+                <button class="btn btn-secondary" id="lapBtn" disabled>
+                    <span class="btn-icon">⏱</span>
+                    <span class="btn-text">Lap</span>
+                </button>
+            </div>
+
+            <!-- Lap Times -->
+            <div class="laps-container" id="lapsContainer">
+                <div class="laps-header">
+                    <h2>Lap Times</h2>
+                    <span class="lap-count" id="lapCount">0 laps</span>
+                </div>
+                <ul class="laps-list" id="lapsList">
+                    <li class="lap-placeholder">
+                        <span class="placeholder-icon">⏱</span>
+                        <span>Press "Lap" to record times</span>
+                    </li>
+                </ul>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Built with precision ⚡</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
